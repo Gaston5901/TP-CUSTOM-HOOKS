@@ -137,161 +137,30 @@ export default useToggle`}
 }
 
 // Área donde el estudiante puede practicar
+
+import useToggle from '../hooks/useToggle';
+
 const PracticeArea = () => {
-  const [step, setStep] = useState(1)
-  const [userProgress, setUserProgress] = useState({
-    createdFile: false,
-    implementedBasic: false,
-    addedFeatures: false,
-    tested: false
-  })
-
-  const steps = [
-    {
-      id: 1,
-      title: "📁 Crear el archivo",
-      description: "Crea el archivo src/hooks/useToggle.js",
-      code: `// src/hooks/useToggle.js
-import { useState } from 'react'
-
-function useToggle() {
-  // Tu implementación aquí
-}
-
-export default useToggle`
-    },
-    {
-      id: 2,
-      title: "⚡ Implementación básica",
-      description: "Implementa la funcionalidad básica del toggle",
-      hint: "Usa useState para el valor y una función para alternarlo"
-    },
-    {
-      id: 3,
-      title: "🔧 Añadir características",
-      description: "Añade soporte para valores personalizados y función setValue",
-      hint: "Considera cómo manejar diferentes tipos de valores"
-    },
-    {
-      id: 4,
-      title: "🧪 Probar el hook",
-      description: "Crea un componente para probar tu hook",
-      code: `// Ejemplo de uso:
-function TestComponent() {
-  const [isVisible, toggle, setVisible] = useToggle(false)
-  
-  return (
-    <div>
-      <p>Visible: {isVisible ? 'Sí' : 'No'}</p>
-      <button onClick={toggle}>Toggle</button>
-      <button onClick={() => setVisible(true)}>Mostrar</button>
-    </div>
-  )
-}`
-    }
-  ]
-
-  const currentStep = steps.find(s => s.id === step)
+  const [isVisible, toggle, setVisible] = useToggle(false);
+  const [theme, toggleTheme] = useToggle('light', 'dark');
 
   return (
-    <div style={{ 
-      background: '#f7fafc', 
-      border: '2px solid #e2e8f0', 
-      borderRadius: '10px', 
-      padding: '2rem'
-    }}>
-      <div style={{ marginBottom: '2rem' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
-          <h4>💻 Pasos de Implementación</h4>
-          <div style={{ fontSize: '0.875rem', color: '#718096' }}>
-            Paso {step} de {steps.length}
-          </div>
-        </div>
-        
-        <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '1rem' }}>
-          {steps.map(s => (
-            <div
-              key={s.id}
-              style={{
-                width: '100%',
-                height: '4px',
-                background: s.id <= step ? '#48bb78' : '#e2e8f0',
-                borderRadius: '2px'
-              }}
-            />
-          ))}
-        </div>
+    <div style={{ display: 'flex', gap: '2rem', flexWrap: 'wrap', marginTop: 24 }}>
+      <div style={{ border: '1px solid #e2e8f0', borderRadius: 8, padding: 16, minWidth: 200 }}>
+        <h5>Toggle Boolean</h5>
+        <p>Visible: <strong>{isVisible ? 'Sí' : 'No'}</strong></p>
+        <button className="demo-button" onClick={toggle} style={{ marginRight: 8 }}>Toggle</button>
+        <button className="demo-button" onClick={() => setVisible(true)}>Mostrar</button>
+        <button className="demo-button" onClick={() => setVisible(false)}>Ocultar</button>
       </div>
-
-      <div style={{ marginBottom: '2rem' }}>
-        <h5 style={{ color: '#2d3748', marginBottom: '0.5rem' }}>
-          {currentStep.title}
-        </h5>
-        <p style={{ color: '#4a5568', marginBottom: '1rem' }}>
-          {currentStep.description}
-        </p>
-        
-        {currentStep.hint && (
-          <div style={{ 
-            background: '#e6fffa', 
-            border: '1px solid #4fd1c7', 
-            borderRadius: '6px', 
-            padding: '0.75rem',
-            marginBottom: '1rem'
-          }}>
-            <strong>💡 Pista:</strong> {currentStep.hint}
-          </div>
-        )}
-        
-        {currentStep.code && (
-          <div className="code-block" style={{ fontSize: '0.875rem' }}>
-            {currentStep.code}
-          </div>
-        )}
-      </div>
-
-      <div style={{ display: 'flex', gap: '1rem', justifyContent: 'space-between' }}>
-        <button 
-          className="demo-button"
-          onClick={() => setStep(Math.max(1, step - 1))}
-          disabled={step === 1}
-          style={{ 
-            background: step === 1 ? '#e2e8f0' : '#4299e1',
-            color: step === 1 ? '#a0aec0' : 'white'
-          }}
-        >
-          ← Anterior
-        </button>
-        
-        <div style={{ display: 'flex', gap: '0.5rem' }}>
-          <button 
-            className="demo-button"
-            onClick={() => setStep(Math.min(steps.length, step + 1))}
-            disabled={step === steps.length}
-            style={{ 
-              background: step === steps.length ? '#e2e8f0' : '#48bb78',
-              color: step === steps.length ? '#a0aec0' : 'white'
-            }}
-          >
-            Siguiente →
-          </button>
-        </div>
-      </div>
-
-      <div style={{ 
-        marginTop: '2rem', 
-        padding: '1rem', 
-        background: '#fffaf0', 
-        borderRadius: '8px',
-        fontSize: '0.875rem',
-        border: '1px solid #fed7a1'
-      }}>
-        <strong>📝 Recordatorio:</strong> Los estudiantes deben crear el archivo y escribir el código ellos mismos. 
-        La solución está disponible más abajo solo como referencia después de intentar la implementación.
+      <div style={{ border: '1px solid #e2e8f0', borderRadius: 8, padding: 16, minWidth: 200 }}>
+        <h5>Toggle Theme</h5>
+        <p>Tema: <strong>{theme}</strong></p>
+        <button className="demo-button" onClick={toggleTheme}>Cambiar Tema</button>
       </div>
     </div>
-  )
-}
+  );
+};
 
 // Demo de la solución funcionando
 const SolutionDemo = () => {

@@ -163,180 +163,30 @@ export default useLocalStorage`}
   )
 }
 
+import useLocalStorage from '../hooks/useLocalStorage';
+
 const PracticeArea = () => {
-  const [currentPhase, setCurrentPhase] = useState(1)
-
-  const phases = [
-    {
-      id: 1,
-      title: "🏗️ Estructura básica",
-      description: "Crea el archivo y la estructura básica del hook",
-      tasks: [
-        "Crear src/hooks/useLocalStorage.js",
-        "Importar useState y useEffect",
-        "Definir la función useLocalStorage con parámetros",
-        "Configurar el estado inicial"
-      ],
-      code: `// src/hooks/useLocalStorage.js
-import { useState, useEffect } from 'react'
-
-function useLocalStorage(key, defaultValue) {
-  // TODO: Implementar estado inicial
-  // TODO: Implementar función de actualización
-  // TODO: Retornar [value, setValue]
-}
-
-export default useLocalStorage`
-    },
-    {
-      id: 2,
-      title: "📖 Lectura de localStorage",
-      description: "Implementa la lectura inicial desde localStorage",
-      tasks: [
-        "Crear función para leer de localStorage",
-        "Manejar casos donde localStorage no esté disponible",
-        "Parsear JSON de forma segura",
-        "Usar defaultValue como fallback"
-      ],
-      hint: "Recuerda que localStorage puede no estar disponible en SSR"
-    },
-    {
-      id: 3,
-      title: "✏️ Escritura a localStorage",
-      description: "Implementa la sincronización automática con localStorage",
-      tasks: [
-        "Crear función setStoredValue",
-        "Serializar valor a JSON",
-        "Manejar funciones actualizadoras",
-        "Manejar errores de escritura"
-      ],
-      hint: "Usa useEffect para escribir a localStorage cuando el valor cambie"
-    },
-    {
-      id: 4,
-      title: "🔄 Sincronización avanzada",
-      description: "Añade sincronización entre pestañas (opcional)",
-      tasks: [
-        "Escuchar el evento 'storage'",
-        "Actualizar estado cuando localStorage cambie externamente",
-        "Limpiar event listeners en cleanup"
-      ],
-      hint: "El evento 'storage' se dispara cuando localStorage cambia en otra pestaña"
-    }
-  ]
-
-  const currentPhaseData = phases.find(p => p.id === currentPhase)
+  const [name, setName] = useLocalStorage('username', '');
+  const [theme, setTheme] = useLocalStorage('theme', 'light');
 
   return (
-    <div style={{ 
-      background: '#f7fafc', 
-      border: '2px solid #e2e8f0', 
-      borderRadius: '10px', 
-      padding: '2rem'
-    }}>
-      <div style={{ marginBottom: '2rem' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
-          <h4>🔧 Fases de Desarrollo</h4>
-          <div style={{ fontSize: '0.875rem', color: '#718096' }}>
-            Fase {currentPhase} de {phases.length}
-          </div>
-        </div>
-        
-        <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '1rem' }}>
-          {phases.map(p => (
-            <div
-              key={p.id}
-              style={{
-                width: '100%',
-                height: '4px',
-                background: p.id <= currentPhase ? '#ed8936' : '#e2e8f0',
-                borderRadius: '2px'
-              }}
-            />
-          ))}
-        </div>
+    <div style={{ display: 'flex', gap: '2rem', flexWrap: 'wrap', marginTop: 24 }}>
+      <div style={{ border: '1px solid #e2e8f0', borderRadius: 8, padding: 16, minWidth: 200 }}>
+        <h5>Nombre guardado</h5>
+        <input value={name} onChange={e => setName(e.target.value)} placeholder="Tu nombre" style={{ marginRight: 8 }} />
+        <div style={{ marginTop: 8 }}>Valor en localStorage: <strong>{name}</strong></div>
       </div>
-
-      <div style={{ marginBottom: '2rem' }}>
-        <h5 style={{ color: '#2d3748', marginBottom: '0.5rem' }}>
-          {currentPhaseData.title}
-        </h5>
-        <p style={{ color: '#4a5568', marginBottom: '1rem' }}>
-          {currentPhaseData.description}
-        </p>
-        
-        <div style={{ marginBottom: '1rem' }}>
-          <strong>📋 Tareas de esta fase:</strong>
-          <ul style={{ marginTop: '0.5rem', paddingLeft: '1.5rem' }}>
-            {currentPhaseData.tasks.map((task, index) => (
-              <li key={index} style={{ marginBottom: '0.25rem', color: '#4a5568' }}>
-                {task}
-              </li>
-            ))}
-          </ul>
-        </div>
-        
-        {currentPhaseData.hint && (
-          <div style={{ 
-            background: '#e6fffa', 
-            border: '1px solid #4fd1c7', 
-            borderRadius: '6px', 
-            padding: '0.75rem',
-            marginBottom: '1rem'
-          }}>
-            <strong>💡 Pista:</strong> {currentPhaseData.hint}
-          </div>
-        )}
-        
-        {currentPhaseData.code && (
-          <div className="code-block" style={{ fontSize: '0.875rem' }}>
-            {currentPhaseData.code}
-          </div>
-        )}
-      </div>
-
-      <div style={{ display: 'flex', gap: '1rem', justifyContent: 'space-between' }}>
-        <button 
-          className="demo-button"
-          onClick={() => setCurrentPhase(Math.max(1, currentPhase - 1))}
-          disabled={currentPhase === 1}
-          style={{ 
-            background: currentPhase === 1 ? '#e2e8f0' : '#4299e1',
-            color: currentPhase === 1 ? '#a0aec0' : 'white'
-          }}
-        >
-          ← Fase Anterior
-        </button>
-        
-        <button 
-          className="demo-button"
-          onClick={() => setCurrentPhase(Math.min(phases.length, currentPhase + 1))}
-          disabled={currentPhase === phases.length}
-          style={{ 
-            background: currentPhase === phases.length ? '#e2e8f0' : '#ed8936',
-            color: currentPhase === phases.length ? '#a0aec0' : 'white'
-          }}
-        >
-          Siguiente Fase →
-        </button>
-      </div>
-
-      <div style={{ 
-        marginTop: '2rem', 
-        padding: '1rem', 
-        background: '#fffaf0', 
-        borderRadius: '8px',
-        fontSize: '0.875rem',
-        border: '1px solid #fed7a1'
-      }}>
-        <strong>🎯 Objetivo:</strong> Al final deberías tener un hook que permita:
-        <br />• <code>const [name, setName] = useLocalStorage('username', '')</code>
-        <br />• Persistencia automática en localStorage
-        <br />• Sincronización entre pestañas (avanzado)
+      <div style={{ border: '1px solid #e2e8f0', borderRadius: 8, padding: 16, minWidth: 200 }}>
+        <h5>Tema guardado</h5>
+        <select value={theme} onChange={e => setTheme(e.target.value)}>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+        <div style={{ marginTop: 8 }}>Tema actual: <strong>{theme}</strong></div>
       </div>
     </div>
-  )
-}
+  );
+};
 
 const SolutionDemo = () => {
   // Implementación simplificada del hook para la demo

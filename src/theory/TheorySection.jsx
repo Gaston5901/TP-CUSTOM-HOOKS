@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import BasicHookExample from './examples/BasicHookExample'
-import ComplexHookExample from './examples/ComplexHookExample'
+import BasicHookExample from './examples/BasicHookExample';
+import ComplexHookExample from './examples/ComplexHookExample';
 
 const TheorySection = () => {
   const [currentTopic, setCurrentTopic] = useState('introduction')
@@ -19,7 +19,6 @@ const TheorySection = () => {
         return (
           <div className="theory-content">
             <h2>¿Qué son los Custom Hooks?</h2>
-            
             <p>
               Los <strong>Custom Hooks</strong> son funciones JavaScript que nos permiten extraer 
               lógica de componentes y reutilizarla entre diferentes componentes. Son una de las 

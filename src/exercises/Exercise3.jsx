@@ -193,205 +193,23 @@ export default useFetch`}
   )
 }
 
+import useFetch from '../hooks/useFetch';
+
 const PracticeArea = () => {
-  const [currentStep, setCurrentStep] = useState(1)
-
-  const steps = [
-    {
-      id: 1,
-      title: "🏗️ Configuración inicial",
-      description: "Crea la estructura básica del hook useFetch",
-      template: `// src/hooks/useFetch.js
-import { useState, useEffect, useRef, useCallback } from 'react'
-
-function useFetch(url, options = {}) {
-  // TODO: Estados para data, loading, error
-  // TODO: Ref para AbortController
-  // TODO: Función execute
-  // TODO: useEffect para auto-fetch
-  // TODO: Cleanup
-  
-  return {
-    data: null,
-    loading: false,
-    error: null,
-    execute: () => {},
-    refetch: () => {}
-  }
-}
-
-export default useFetch`,
-      challenges: [
-        "Definir los estados necesarios (data, loading, error)",
-        "Configurar useRef para AbortController",
-        "Decidir si hacer auto-fetch o manual"
-      ]
-    },
-    {
-      id: 2,
-      title: "🔄 Implementar execute",
-      description: "Crea la función principal que hace el fetch",
-      challenges: [
-        "Manejar estados de loading y error",
-        "Implementar AbortController para cancelación",
-        "Parsear respuesta JSON",
-        "Manejar errores HTTP y de red"
-      ],
-      hint: "Recuerda que AbortError no debe considerarse un error real"
-    },
-    {
-      id: 3,
-      title: "⚡ Auto-fetch y manual",
-      description: "Implementa auto-fetch y modo manual",
-      challenges: [
-        "useEffect que ejecute fetch automáticamente",
-        "Condición para modo manual",
-        "Dependencias correctas del useEffect",
-        "Cleanup al desmontar componente"
-      ],
-      hint: "Usa options.manual para controlar el comportamiento"
-    },
-    {
-      id: 4,
-      title: "🧪 Testing y optimización",
-      description: "Prueba tu hook y optimiza",
-      testCases: [
-        "Auto-fetch al montar: useFetch('/api/users')",
-        "Fetch manual: useFetch('/api/users', { manual: true })",
-        "Con opciones: useFetch('/api/data', { method: 'POST' })",
-        "Cancelación al desmontar"
-      ],
-      hint: "Asegúrate de que no hay memory leaks"
-    }
-  ]
-
-  const currentStepData = steps.find(s => s.id === currentStep)
+  const { data, loading, error, refetch } = useFetch('https://jsonplaceholder.typicode.com/todos/1');
 
   return (
-    <div style={{ 
-      background: '#f7fafc', 
-      border: '2px solid #e2e8f0', 
-      borderRadius: '10px', 
-      padding: '2rem'
-    }}>
-      <div style={{ marginBottom: '2rem' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
-          <h4>⚡ Roadmap de Implementación</h4>
-          <div style={{ fontSize: '0.875rem', color: '#718096' }}>
-            Paso {currentStep} de {steps.length}
-          </div>
-        </div>
-        
-        <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '1rem' }}>
-          {steps.map(s => (
-            <div
-              key={s.id}
-              style={{
-                width: '100%',
-                height: '4px',
-                background: s.id <= currentStep ? '#667eea' : '#e2e8f0',
-                borderRadius: '2px'
-              }}
-            />
-          ))}
-        </div>
-      </div>
-
-      <div style={{ marginBottom: '2rem' }}>
-        <h5 style={{ color: '#2d3748', marginBottom: '0.5rem' }}>
-          {currentStepData.title}
-        </h5>
-        <p style={{ color: '#4a5568', marginBottom: '1rem' }}>
-          {currentStepData.description}
-        </p>
-        
-        {currentStepData.template && (
-          <div className="code-block" style={{ fontSize: '0.875rem', marginBottom: '1rem' }}>
-            {currentStepData.template}
-          </div>
-        )}
-        
-        {currentStepData.challenges && (
-          <div style={{ marginBottom: '1rem' }}>
-            <strong>🎯 Desafíos de este paso:</strong>
-            <ul style={{ marginTop: '0.5rem', paddingLeft: '1.5rem' }}>
-              {currentStepData.challenges.map((challenge, index) => (
-                <li key={index} style={{ marginBottom: '0.25rem', color: '#4a5568' }}>
-                  {challenge}
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-
-        {currentStepData.testCases && (
-          <div style={{ marginBottom: '1rem' }}>
-            <strong>🧪 Casos de prueba:</strong>
-            <ul style={{ marginTop: '0.5rem', paddingLeft: '1.5rem' }}>
-              {currentStepData.testCases.map((testCase, index) => (
-                <li key={index} style={{ marginBottom: '0.25rem', color: '#4a5568' }}>
-                  <code style={{ background: '#e2e8f0', padding: '0.125rem 0.25rem', borderRadius: '3px' }}>
-                    {testCase}
-                  </code>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-        
-        {currentStepData.hint && (
-          <div style={{ 
-            background: '#e6fffa', 
-            border: '1px solid #4fd1c7', 
-            borderRadius: '6px', 
-            padding: '0.75rem'
-          }}>
-            <strong>💡 Pista:</strong> {currentStepData.hint}
-          </div>
-        )}
-      </div>
-
-      <div style={{ display: 'flex', gap: '1rem', justifyContent: 'space-between' }}>
-        <button 
-          className="demo-button"
-          onClick={() => setCurrentStep(Math.max(1, currentStep - 1))}
-          disabled={currentStep === 1}
-          style={{ 
-            background: currentStep === 1 ? '#e2e8f0' : '#4299e1',
-            color: currentStep === 1 ? '#a0aec0' : 'white'
-          }}
-        >
-          ← Paso Anterior
-        </button>
-        
-        <button 
-          className="demo-button"
-          onClick={() => setCurrentStep(Math.min(steps.length, currentStep + 1))}
-          disabled={currentStep === steps.length}
-          style={{ 
-            background: currentStep === steps.length ? '#e2e8f0' : '#667eea',
-            color: currentStep === steps.length ? '#a0aec0' : 'white'
-          }}
-        >
-          Siguiente Paso →
-        </button>
-      </div>
-
-      <div style={{ 
-        marginTop: '2rem', 
-        padding: '1rem', 
-        background: '#fffaf0', 
-        borderRadius: '8px',
-        fontSize: '0.875rem',
-        border: '1px solid #fed7a1'
-      }}>
-        <strong>🎯 API Objetivo:</strong> <code>{'const { data, loading, error, execute, refetch } = useFetch(url, options)'}</code>
-        <br />
-        <strong>🌐 Para pruebas:</strong> Usa <code>https://jsonplaceholder.typicode.com/users</code>
-      </div>
+    <div style={{ border: '1px solid #e2e8f0', borderRadius: 8, padding: 16, minWidth: 300, marginTop: 24 }}>
+      <h5>Demo useFetch</h5>
+      <button className="demo-button" onClick={refetch} style={{ marginBottom: 12 }}>Refetch</button>
+      {loading && <p>Cargando...</p>}
+      {error && <p style={{ color: 'red' }}>Error: {error.message || error.toString()}</p>}
+      {data && (
+        <pre style={{ background: '#f7fafc', padding: 8, borderRadius: 4 }}>{JSON.stringify(data, null, 2)}</pre>
+      )}
     </div>
-  )
-}
+  );
+};
 
 const SolutionDemo = () => {
   // Mock API para demostración
